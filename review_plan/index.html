@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>注会与中级复习补弱计划完成情况</title>
+<style>
+  :root {
+    --bg: #f3f5f2;
+    --paper: #fff;
+    --ink: #132a2a;
+    --muted: #4f6262;
+    --line: #d9e4df;
+    --pine: #056c59;
+    --pine-dark: #073c35;
+    --soft: #eaf5ef;
+    --violet: #535f86;
+    --red: #983f30;
+    --shadow: 0 1px 2px #163d2e0a;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; color: var(--ink); background: var(--bg);
+    font: 15px/1.65 "Segoe UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+  }
+  button, select { font: inherit; color: inherit; }
+  button, select, a { -webkit-tap-highlight-color: transparent; }
+  a { color: inherit; text-decoration: none; }
+  button:focus-visible, select:focus-visible, a:focus-visible,
+  [tabindex]:focus-visible { outline: 3px solid #268f74; outline-offset: 3px; }
+  p, h1, h2, h3, figure { margin: 0; }
+  .frame { width: min(1256px, calc(100% - 72px)); margin-inline: auto; }
+  .nav { background: var(--paper); border-bottom: 1px solid var(--line); }
+  .nav-inner { min-height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .nav-title { color: var(--pine-dark); font-weight: 750; }
+  .nav-links { display: flex; align-items: center; gap: 27px; }
+  .nav-links a { color: var(--muted); font-size: 14px; font-weight: 650; }
+  .nav-links a:hover { color: var(--pine); }
+  .pdf-button { border: 0; border-radius: 8px; padding: 7px 14px; background: var(--pine); color: #fff; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .pdf-button:hover { background: var(--pine-dark); }
+  .hero { background: var(--pine-dark); color: #fff; padding-block: 49px 46px; }
+  .hero-time { color: #c2e5d7; font-size: 14px; font-weight: 650; margin-bottom: 10px; }
+  h1 { font-size: clamp(31px, 4.2vw, 55px); font-weight: 760; line-height: 1.18; letter-spacing: -.045em; }
+  .hero p { margin-top: 15px; color: #d9ede5; font-size: 15px; }
+  main { padding-block: 33px 48px; }
+  section { scroll-margin-top: 20px; }
+  .section { margin-bottom: 49px; }
+  .section-head { margin-bottom: 16px; }
+  h2 { letter-spacing: -.035em; font-size: clamp(25px, 3.2vw, 34px); line-height: 1.3; }
+  .section-head p { margin-top: 7px; color: var(--muted); }
+  .card { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
+  .conclusion-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; list-style: none; padding: 0; margin: 0; }
+  .conclusion-card { padding: 17px 20px; }
+  .conclusion-card h3 { color: var(--pine-dark); font-size: 17px; margin-bottom: 6px; }
+  .conclusion-card p { font-size: 14px; }
+  .conclusion-card strong { font-variant-numeric: tabular-nums; }
+  .chart-card { padding: 22px 25px 18px; }
+  .card-heading { display: flex; justify-content: space-between; align-items: start; gap: 14px; flex-wrap: wrap; }
+  h3 { font-size: 19px; letter-spacing: -.02em; line-height: 1.4; }
+  .hint { color: var(--muted); font-size: 13px; line-height: 1.55; }
+  .card-heading .hint { margin-top: 4px; }
+  .select-label { display: flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 650; white-space: nowrap; }
+  select { padding: 7px 30px 7px 10px; background: white; border: 1px solid #c2d3cc; border-radius: 8px; max-width: 100%; }
+  .legend { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; margin-top: 14px; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 7px; }
+  .key { display: inline-block; width: 22px; border-top: 3px solid var(--pine); }
+  .key-25 { border-top: 3px dashed var(--violet); }
+  .key-open { width: 10px; height: 10px; border: 2px solid var(--pine); border-radius: 50%; }
+  #trend { display: block; width: 100%; height: 271px; margin-top: 10px; touch-action: pan-y; border-radius: 5px; }
+  .chart-readout {
+    color: var(--ink); display: flex; gap: 8px 20px; align-items: center; flex-wrap: wrap;
+    padding: 9px 12px; border: 1px solid var(--line); background: #f8fbf9; border-radius: 9px;
+    font-variant-numeric: tabular-nums; font-size: 13px; margin-top: 1px;
+  }
+  .readout-month { font-weight: 750; }
+  .chart-hint { margin-top: 8px; }
+  .monthly-card { margin-top: 15px; overflow: hidden; }
+  .table-intro { padding: 18px 24px 13px; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; margin-top: 12px; }
+  .switches { display: inline-flex; gap: 2px; border-radius: 9px; padding: 3px; background: #edf3ef; }
+  .switches button { padding: 5px 12px; border: 0; border-radius: 7px; background: transparent; cursor: pointer; font-size: 13px; }
+  .switches button[aria-pressed="true"] { background: #fff; color: var(--pine-dark); font-weight: 750; box-shadow: 0 0 0 1px #cadbd2; }
+  .switches button:hover:not([aria-pressed="true"]) { background: #e0ede5; }
+  .table-status { padding: 0 24px 11px; }
+  .scroller { overflow: auto; border-block: 1px solid var(--line); scrollbar-color: #a5bdb0 #eef3ef; }
+  .monthly-scroll { max-height: 455px; }
+  table { width: 100%; border-collapse: separate; border-spacing: 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  th, td { text-align: right; padding: 10px 13px; border-bottom: 1px solid #e7eee9; font-size: 13px; }
+  th { background: #edf4ef; color: #334d45; font-weight: 730; }
+  tbody th { text-align: left; font-weight: 650; color: var(--ink); }
+  tr > :first-child { text-align: left; }
+  thead th { position: sticky; top: 0; z-index: 2; }
+  .monthly-scroll :is(th,td):first-child { position: sticky; left: 0; z-index: 1; box-shadow: 1px 0 0 var(--line); }
+  .monthly-scroll thead th:first-child { z-index: 3; }
+  .monthly-scroll tbody th { background: #fff; }
+  .monthly-scroll tbody tr:nth-child(even) :is(th,td) { background: #f8fbf9; }
+  tbody tr:last-child > * { border-bottom: 0; }
+  tbody tr:hover :is(th,td) { background: #edf6f0 !important; }
+  .monthly-scroll thead th:not(:first-child) { min-width: 105px; }
+  .monthly-scroll thead th { white-space: normal; line-height: 1.4; }
+  .monthly-scroll thead th:first-child { min-width: 114px; }
+  .monthly-scroll thead th.wide { min-width: 156px; }
+  .missing { color: #6a7d76; }
+  .month-note { display: block; font-size: 11px; font-weight: 480; color: var(--muted); }
+  .number-rate { font-weight: 660; color: var(--pine-dark); }
+  .table-note { padding: 11px 24px 14px; }
+  .headline-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 15px; }
+  .headline-stat { padding: 15px 20px; }
+  .headline-stat span:first-child { display: block; font-size: 13px; font-weight: 650; color: var(--muted); }
+  .headline-value { display: block; font-size: clamp(24px, 3.3vw, 37px); color: var(--pine-dark); font-weight: 740; font-variant-numeric: tabular-nums; letter-spacing: -.045em; line-height: 1.3; }
+  .headline-stat small { color: var(--red); }
+  .stage-card { overflow: hidden; margin-bottom: 16px; }
+  .stage-card h3 { padding: 15px 20px 10px; }
+  .stage-card .scroller { border-bottom: 0; }
+  .stage-card th, .stage-card td { padding: 10px 17px; }
+  .change-up { color: var(--red); font-weight: 720; }
+  .evidence-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .evidence-card { padding: 17px 19px; min-width: 0; }
+  .denominator-card { margin-bottom: 16px; }
+  .evidence-card h3 { margin-bottom: 9px; }
+  .evidence-card p { font-size: 14px; }
+  .evidence-card .hint { font-size: 12px; margin-top: 9px; }
+  .proof { background: var(--soft); border-radius: 8px; padding: 9px 10px; margin: 11px 0; }
+  .proof-line { display: flex; align-items: baseline; justify-content: space-between; gap: 7px; }
+  .proof-line + .proof-line { margin-top: 5px; }
+  .proof-line span:first-child { font-size: 12px; color: #32564a; }
+  .proof-line strong { font-weight: 740; color: var(--pine-dark); white-space: nowrap; font-size: 15px; font-variant-numeric: tabular-nums; }
+  .verify-note { border-top: 1px solid var(--line); color: var(--muted); margin-top: 16px; padding-top: 13px; font-size: 14px; }
+  .verify-note strong { color: var(--ink); }
+  .strategy { margin-top: 30px; }
+  .strategy-title { margin-bottom: 7px; font-size: 24px; }
+  .timeline { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 12px; margin-top: 13px; }
+  .timeline-year { padding: 15px 19px 13px; }
+  .timeline-year h4 { margin: 0 0 9px; color: var(--pine-dark); font-size: 16px; }
+  .timeline-year ol { margin: 0; list-style: none; padding: 0 0 0 13px; border-left: 1px solid #a4cbb9; }
+  .timeline-year li { position: relative; display: grid; grid-template-columns: 6.8rem 1fr; column-gap: 11px; padding: 4px 0 8px; font-size: 13px; }
+  .timeline-year li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--pine); position: absolute; left: -17px; top: 11px; }
+  .timeline-year time, .timeline-date { color: var(--pine-dark); font-weight: 720; font-variant-numeric: tabular-nums; }
+  .timeline-note { margin-top: 9px; }
+  .policy-checks { margin-top: 16px; }
+  .policy-checks h4 { margin: 0 0 9px; font-size: 17px; }
+  .policy-checks dl { margin: 0; padding: 0 19px; }
+  .policy-check { padding: 12px 0; }
+  .policy-check + .policy-check { border-top: 1px solid var(--line); }
+  .policy-check dt { font-size: 15px; font-weight: 720; color: var(--pine-dark); }
+  .policy-check dd { margin: 3px 0 0; font-size: 14px; }
+  .sources a { color: var(--pine-dark); text-decoration: underline; text-underline-offset: 2px; }
+  .sources { border-top: 1px solid var(--line); padding-top: 13px; display: grid; gap: 5px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  #pdf-monthly { display: none; }
+  @media (max-width: 900px) {
+    .frame { width: calc(100% - 40px); }
+    .conclusion-grid { grid-template-columns: 1fr; }
+    .evidence-grid { grid-template-columns: 1fr; }
+    .timeline { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .frame { width: calc(100% - 28px); }
+    .nav-inner { min-height: 53px; }
+    .nav-links { gap: 13px; }
+    .nav-title, .nav-links a { font-size: 12px; }
+    .nav-links a { display: none; }
+    .pdf-button { padding: 6px 10px; font-size: 12px; }
+    .hero { padding-block: 31px; }
+    .hero p { font-size: 14px; }
+    main { padding-top: 23px; }
+    .section { margin-bottom: 36px; }
+    .chart-card, .table-intro { padding-inline: 13px; }
+    .chart-card { padding-top: 15px; }
+    .table-status, .table-note { padding-inline: 13px; }
+    .toolbar { gap: 9px 12px; }
+    .switches button { padding-inline: 9px; }
+    #trend { height: 230px; }
+    .chart-readout { gap: 4px 12px; }
+    .headline-stat { padding: 11px 12px; }
+    .headline-stat small { font-size: 11px; }
+    .timeline-year li { grid-template-columns: 5.5rem 1fr; column-gap: 6px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  @media print {
+    @page { size: A4 landscape; margin: 12mm; }
+    body { background: white; font-size: 10px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .nav, .toolbar, .chart-card select, .chart-hint { display: none; }
+    .frame { width: 100%; }
+    .hero { color: var(--ink); background: none; padding: 10px 0; }
+    .hero-time, .hero p { color: var(--muted); }
+    .conclusion-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .conclusion-card { padding: 9px 12px; break-inside: avoid; }
+    .conclusion-card h3 { font-size: 12px; margin-bottom: 2px; }
+    .conclusion-card p { font-size: 10px; line-height: 1.35; }
+    #monthly { break-before: page; }
+    .chart-card { break-inside: avoid; }
+    .section { margin-bottom: 16px; }
+    .section-head { margin-bottom: 8px; }
+    .chart-card { padding: 10px 14px; }
+    #trend { height: 170px; }
+    .monthly-card { display: none; }
+    #pdf-monthly { display: block; }
+    .print-block { break-inside: auto; break-before: page; margin-top: 0; padding: 8px 10px; border: 0; box-shadow: none; }
+    .print-block h3 { font-size: 14px; margin-bottom: 5px; }
+    .print-block table { width: 100%; table-layout: fixed; white-space: normal; }
+    .print-block th, .print-block td { padding: 3px 4px; font-size: 8px; line-height: 1.25; overflow-wrap: anywhere; }
+    .print-block th:first-child { width: 64px; }
+    .print-block thead { display: table-header-group; }
+    tr { break-inside: avoid; }
+    .scroller { max-height: none; overflow: visible; }
+    .card { break-inside: auto; }
+    .evidence-card, .timeline-year, .headline-stat { break-inside: avoid; }
+    .evidence-grid { grid-template-columns: repeat(3, 1fr); }
+    .timeline { grid-template-columns: 1fr 1fr; }
+    .verify-note { margin-top: 9px; padding-top: 7px; }
+    #attribution, .policy-checks { break-before: page; }
+    .policy-check { break-inside: avoid; padding: 5px 0; }
+    .policy-check dt { font-size: 11px; line-height: 1.25; }
+    .policy-check dd { margin-top: 1px; font-size: 10px; line-height: 1.3; }
+    .policy-checks h4 { margin-bottom: 4px; }
+    .policy-checks .card dl { padding-inline: 10px; }
+    .policy-checks .timeline-note { margin-top: 4px; }
+    .sources { gap: 2px; padding-top: 5px; font-size: 9px; line-height: 1.3; }
+    .cohort-analysis { break-before: page; }
+    .cohort-analysis .stage-card th, .cohort-analysis .stage-card td { padding: 4px 6px; font-size: 9px; line-height: 1.2; }
+    .cohort-analysis .stage-card h3 { padding: 9px 14px 5px; font-size: 15px; }
+    .cohort-analysis .table-note { padding: 5px 12px; font-size: 10px; }
+    .cohort-analysis + .strategy { break-before: page; }
+    #mix-card { break-before: page; }
+  }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="frame nav-inner">
+    <span class="nav-title">复习补弱计划</span>
+    <nav class="nav-links" aria-label="报告目录"><a href="#conclusions">核心结论</a><a href="#monthly">月度结果</a><a href="#attribution">归因分析</a></nav>
+    <a class="pdf-button" href="./注会与中级复习补弱计划完成情况_截至20261209.pdf" download="注会与中级复习补弱计划完成情况_截至20261209.pdf">导出 PDF</a>
+  </div>
+</header>
+<header class="hero">
+  <div class="frame">
+    <div class="hero-time">2025–2026 年　数据截至 2026 年 12 月 9 日</div>
+    <h1>复习补弱计划完成情况</h1>
+    <p>注会与中级月度结果，以及注会两考季完成率下降的分析。</p>
+  </div>
+</header>
+<main class="frame">
+  <section id="conclusions" class="section" aria-labelledby="conclusions-heading">
+    <div class="section-head">
+      <h2 id="conclusions-heading">核心结论</h2>
+      <p>月度结果覆盖注会与中级；以下两考季对比与原因分析仅针对注会，在两季均有记录的同阶段计划日上进行。</p>
+    </div>
+    <ol class="conclusion-grid" id="conclusion-list"></ol>
+  </section>
+  <section id="monthly" class="section" aria-labelledby="monthly-heading">
+    <div class="section-head">
+      <h2 id="monthly-heading">两个考种的月度结果</h2>
+      <p>按计划所属的自然月统计，包含有效的自动计划和手动计划。</p>
+    </div>
+    <figure class="card chart-card">
+      <div class="card-heading">
+        <div><h3>注会同月趋势</h3><p class="hint">2025 年与 2026 年按自然月比较</p></div>
+        <label class="select-label" for="chart-metric">折线图指标 <select id="chart-metric"></select></label>
+      </div>
+      <div class="legend" aria-label="图例">
+        <span><i class="key key-25" aria-hidden="true"></i>2025 年</span>
+        <span><i class="key" aria-hidden="true"></i>2026 年</span>
+        <span><i class="key key-open" aria-hidden="true"></i><span id="current-month-legend"></span></span>
+      </div>
+      <canvas id="trend" tabindex="0" role="img" aria-label="注会同月完成率折线图" aria-describedby="chart-hint chart-readout"></canvas>
+      <div class="chart-readout" id="chart-readout" aria-live="polite"></div>
+      <figcaption id="chart-hint" class="hint chart-hint">指向或点按图中的月份查看数值，也可聚焦图表后使用左右方向键。缺少记录的月份留空。</figcaption>
+    </figure>
+    <div class="card monthly-card">
+      <div class="table-intro">
+        <h3>月度指标明细</h3>
+        <div class="toolbar">
+          <div class="switches" role="group" aria-label="考种">
+            <button type="button" data-exam="注会" aria-pressed="true">注会</button>
+            <button type="button" data-exam="中级" aria-pressed="false">中级</button>
+          </div>
+          <div class="switches" role="group" aria-label="年份">
+            <button type="button" data-year="all" aria-pressed="true">两年</button>
+            <button type="button" data-year="2025" aria-pressed="false">2025 年</button>
+            <button type="button" data-year="2026" aria-pressed="false">2026 年</button>
+          </div>
+          <label class="select-label" for="metric-group">指标范围
+            <select id="metric-group">
+              <option value="all">全部指标</option>
+              <option value="completion">计划与任务</option>
+              <option value="learners">学员覆盖</option>
+              <option value="resources">资源类型</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <p id="table-status" class="hint table-status" aria-live="polite"></p>
+      <div class="scroller monthly-scroll" tabindex="0" aria-label="月度指标表，可横向和纵向滚动">
+        <table id="monthly-table"></table>
+      </div>
+      <p class="hint table-note">表格可横向滚动，或通过指标范围查看分组。计划完成率按整日计划完成人次计算，任务完成率按单项任务数计算。破折号表示无计划记录、超出查询范围或分母为零。</p>
+    </div>
+    <div id="pdf-monthly" aria-hidden="true"></div>
+  </section>
+
+  <section id="attribution" class="section" aria-labelledby="attribution-heading">
+    <div class="section-head">
+      <h2 id="attribution-heading">注会完成率下降：已确认的变化与待验证因素</h2>
+      <p>按各阶段内的相对日期对齐，只比较两季均有记录的计划日；提升与冲刺合并展示，合并后的完成率按计划日或任务数重新计算。25 考季预习数据缺失。目前可分解比例变化，但尚不能确认具体策略或推荐内容是独立原因。</p>
+    </div>
+    <div class="headline-stats" id="season-totals"></div>
+    <div class="card stage-card">
+      <h3>同阶段完成表现</h3>
+      <div class="scroller" tabindex="0" aria-label="考季阶段对比表，可横向滚动">
+        <table id="stage-table"></table>
+      </div>
+      <p class="hint table-note">计划完成率以学员、科目、计划日为单位。部分完成比例的分母仅含至少完成一项的人天。</p>
+    </div>
+    <div class="card evidence-card denominator-card">
+      <h3>计划科目日增多，对完成率下降有多大影响？</h3>
+      <p id="denominator-insight"></p>
+    </div>
+    <div class="card stage-card" id="mix-card">
+      <h3>按当天推荐的任务类型比较</h3>
+      <div class="scroller" tabindex="0" aria-label="纯试题和含其他任务的完成情况，可横向滚动">
+        <table id="mix-table"></table>
+      </div>
+      <p class="hint table-note">同一学员、同一科目、同一计划日归为一组。含切片或资料包括试题与其他类型混合，以及当天没有试题的计划。整日完成率以该组全部计划日为分母，部分完成比例只以至少完成一项的人天为分母。</p>
+    </div>
+    <p class="verify-note" id="mix-insight"></p>
+    <div class="evidence-grid" id="evidence"></div>
+
+    <section class="strategy cohort-analysis" aria-labelledby="cohort-heading">
+      <h3 id="cohort-heading" class="strategy-title">同人群对照</h3>
+      <p class="hint">沿用上方基础组、提升及冲刺组的共同计划日。计划完成率以学员、科目、计划日为单位，任务完成率以有效任务为单位。</p>
+      <div class="card stage-card">
+        <h3>同人群的两季变化</h3>
+        <div class="scroller" tabindex="0" aria-label="两季同人在场及同科目的计划完成对照">
+          <table id="cohort-table"></table>
+        </div>
+        <p class="hint table-note">“同阶段学员”要求该组两季均收到计划；“同学员同科目”还要求两季同一科目收到计划。提升及冲刺先合并，再重新确定两季交集；表中完成率以该组两季各自的计划人天或任务数为分母。</p>
+      </div>
+      <p class="verify-note" id="cohort-insight"></p>
+    </section>
+
+    <section class="strategy cohort-analysis" aria-labelledby="score-heading">
+      <h3 id="score-heading" class="strategy-title">真实成绩关联统计</h3>
+      <div class="card stage-card" id="score-card">
+        <h3>26 考季按正式考试结果分组</h3>
+        <div class="scroller" tabindex="0" aria-label="按真实通过情况划分的复习补弱计划完成情况">
+          <table id="score-table"></table>
+        </div>
+        <p class="hint table-note">本表只展示 26 考季注会中有可匹配有效正式成绩的学员科目。成绩来自已核验的 <code>cpa26_real_score_report_20261203</code> 中 <code>analysis_pairs.csv</code> 与 <code>unmatched_valid_scores.csv</code>，源数据合计 6,216 条学员科目成绩。仅把 10–100 分用于分组，60 分及以上为通过；未匹配有效成绩的计划科目不进入本表，也不计入未通过组。按考试结果分组是事后关联，不能证明完成计划导致通过。</p>
+      </div>
+    </section>
+
+    <section class="strategy" aria-labelledby="strategy-heading">
+      <h3 id="strategy-heading" class="strategy-title">策略调整时间轴</h3>
+      <p class="hint">日期取自策略记录。6 月 10 日的可见性调整来自业务补充。日期用于划分对照窗口，同期调整可能叠加。</p>
+      <div class="timeline">
+        <div class="card timeline-year">
+          <h4>2025 年</h4>
+          <ol>
+            <li><time datetime="2025-03-31">3 月 31 日</time><span>推荐科目限制为学员未来 14 天的排课科目。</span></li>
+            <li><time datetime="2025-04-17">4 月 17 日</time><span>推荐降为每周二、四、五。</span></li>
+            <li><span class="timeline-date">4 月 23 日至<br>5 月 29 日</span><span>陆续加入跨知识点试题去重、隐藏试题过滤、切片及资料去重。</span></li>
+            <li><time datetime="2025-06-13">6 月 13 日</time><span>改为工作日推荐，题目范围限定为 24、25 考季。</span></li>
+            <li><time datetime="2025-07-16">7 月 16 日</time><span>改为每日推荐。</span></li>
+            <li><time datetime="2025-07-18">7 月 18 日</time><span>移除最近一周答对的题。</span></li>
+            <li><time datetime="2025-12-01">12 月 1 日</time><span>题目范围收窄至 25 考季。</span></li>
+          </ol>
+        </div>
+        <div class="card timeline-year">
+          <h4>2026 年</h4>
+          <ol>
+            <li><span class="timeline-date">4 月 16、22、25 日</span><span>依次排除指定课程关联知识点、排除非考点，经济法与税法仅推荐最新考季内容。</span></li>
+            <li><time datetime="2026-06-09">6 月 9 日</time><span>推荐试题关联的知识点须全部为学员已学知识点。</span></li>
+            <li><time datetime="2026-06-10">6 月 10 日</time><span>开放查看和补做历史复习补弱计划。</span></li>
+            <li><time datetime="2026-06-16">6 月 16 日</time><span>近期推荐过的知识点暂不推荐，默认间隔 7 天。</span></li>
+            <li><time datetime="2026-08-06">8 月 6 日</time><span>主观题推荐调整为一道完整大题。</span></li>
+          </ol>
+        </div>
+      </div>
+      <p class="hint timeline-note">记录另列出不考虑当天排课、每天为 VIP 推荐、题组改走生成试卷逻辑、按考点标签排序等新版本策略，具体生效日待核实。9 月 18 日兼容旧考季内容和 11 月 4 日的复习排序调整晚于本次阶段对比。12 月 4 日预习和基础阶段停推主观题、视频和资料，可能影响本次新增的 12 月数据，需单独核查。</p>
+
+      <div class="policy-checks">
+        <h4>按策略时间复核的数据</h4>
+        <div class="card"><dl id="policy-checks"></dl></div>
+        <p class="hint timeline-note">前后对照使用计划所属日期和保存的完成标记。6 月两项选题和防重复核查来自 216 组学员科目样本中的自动任务，样本统计保留 11 月 27 日读取版本。策略记录日期可用于标记观察窗口，各规则对完成率的独立影响仍待验证。</p>
+      </div>
+    </section>
+    <p class="verify-note"><strong>仍待确认的原因。</strong> 题量、题目难度、知识点匹配和提交体验都可能与部分完成有关。核查剩余任务是否打开、实际做了几题、是否提交成功，有助于进一步区分这些解释。</p>
+  </section>
+
+</main>
+<noscript><p class="frame">请启用 JavaScript 查看折线图和月度指标。</p></noscript>
+<script id="report-data" type="application/json">{"cutoff":"2026-12-09","cohort":{"snapshot":"2026-11-27","current_stage_reconciled":true,"score_valid_rule":"10 \u003c= real \u003c= 100, pass if real >= 60","score26_source":"audited valid formal scores (6216 user-subject rows)","cohort":[{"stage":"基础","year":2025,"population":"全部","aligned_dates":67,"common_users":2892,"common_pairs":3200,"learners":5771,"learner_subjects":10587,"plan_days":163641,"full_days":16390,"tasks":446733,"done":49777,"plan_rate":0.1001582732933678,"task_rate":0.1114244974067284},{"stage":"基础","year":2025,"population":"两季同阶段有计划的学员","aligned_dates":67,"common_users":2892,"common_pairs":3200,"learners":2892,"learner_subjects":5711,"plan_days":86964,"full_days":9499,"tasks":238404,"done":28856,"plan_rate":0.10922910629685847,"task_rate":0.12103823761346286},{"stage":"基础","year":2025,"population":"两季同阶段同一学员科目","aligned_dates":67,"common_users":2892,"common_pairs":3200,"learners":2262,"learner_subjects":3200,"plan_days":50370,"full_days":5116,"tasks":137667,"done":15640,"plan_rate":0.10156839388524916,"task_rate":0.113607473105392},{"stage":"基础","year":2026,"population":"全部","aligned_dates":67,"common_users":2892,"common_pairs":3200,"learners":5465,"learner_subjects":10809,"plan_days":253075,"full_days":19326,"tasks":719269,"done":60446,"plan_rate":0.07636471401758373,"task_rate":0.08403809979298427},{"stage":"基础","year":2026,"population":"两季同阶段有计划的学员","aligned_dates":67,"common_users":2892,"common_pairs":3200,"learners":2892,"learner_subjects":5548,"plan_days":137950,"full_days":8806,"tasks":389958,"done":27418,"plan_rate":0.06383472272562522,"task_rate":0.07031013596336015},{"stage":"基础","year":2026,"population":"两季同阶段同一学员科目","aligned_dates":67,"common_users":2892,"common_pairs":3200,"learners":2262,"learner_subjects":3200,"plan_days":80771,"full_days":5101,"tasks":227542,"done":15828,"plan_rate":0.06315385472508697,"task_rate":0.06956078438266342},{"stage":"提升","year":2025,"population":"全部","aligned_dates":10,"common_users":1865,"common_pairs":1738,"learners":4455,"learner_subjects":7518,"plan_days":37875,"full_days":4854,"tasks":111168,"done":15685,"plan_rate":0.12815841584158416,"task_rate":0.14109276050662062},{"stage":"提升","year":2025,"population":"两季同阶段有计划的学员","aligned_dates":10,"common_users":1865,"common_pairs":1738,"learners":1865,"learner_subjects":3420,"plan_days":16125,"full_days":2494,"tasks":47571,"done":8095,"plan_rate":0.15466666666666667,"task_rate":0.17016669819848226},{"stage":"提升","year":2025,"population":"两季同阶段同一学员科目","aligned_dates":10,"common_users":1865,"common_pairs":1738,"learners":1330,"learner_subjects":1738,"plan_days":8269,"full_days":1229,"tasks":24406,"done":4020,"plan_rate":0.14862740355544807,"task_rate":0.16471359501761862},{"stage":"提升","year":2026,"population":"全部","aligned_dates":10,"common_users":1865,"common_pairs":1738,"learners":4205,"learner_subjects":7382,"plan_days":32097,"full_days":3268,"tasks":92546,"done":11478,"plan_rate":0.10181636913107144,"task_rate":0.12402480928403173},{"stage":"提升","year":2026,"population":"两季同阶段有计划的学员","aligned_dates":10,"common_users":1865,"common_pairs":1738,"learners":1865,"learner_subjects":3252,"plan_days":14356,"full_days":1391,"tasks":41393,"done":4873,"plan_rate":0.09689328503761493,"task_rate":0.1177252192399681},{"stage":"提升","year":2026,"population":"两季同阶段同一学员科目","aligned_dates":10,"common_users":1865,"common_pairs":1738,"learners":1330,"learner_subjects":1738,"plan_days":7858,"full_days":740,"tasks":22703,"done":2603,"plan_rate":0.0941715449223721,"task_rate":0.11465445095361847},{"stage":"冲刺","year":2025,"population":"全部","aligned_dates":43,"common_users":1787,"common_pairs":1743,"learners":4454,"learner_subjects":7532,"plan_days":101600,"full_days":11421,"tasks":299631,"done":36708,"plan_rate":0.11241141732283465,"task_rate":0.12251068814642009},{"stage":"冲刺","year":2025,"population":"两季同阶段有计划的学员","aligned_dates":43,"common_users":1787,"common_pairs":1743,"learners":1787,"learner_subjects":3341,"plan_days":43905,"full_days":6079,"tasks":130160,"done":19502,"plan_rate":0.13845803439243823,"task_rate":0.14983097725875846},{"stage":"冲刺","year":2025,"population":"两季同阶段同一学员科目","aligned_dates":43,"common_users":1787,"common_pairs":1743,"learners":1306,"learner_subjects":1743,"plan_days":23368,"full_days":3243,"tasks":69297,"done":10461,"plan_rate":0.13877952755905512,"task_rate":0.15095891597038832},{"stage":"冲刺","year":2026,"population":"全部","aligned_dates":43,"common_users":1787,"common_pairs":1743,"learners":4160,"learner_subjects":7396,"plan_days":100520,"full_days":9167,"tasks":293637,"done":32207,"plan_rate":0.0911957819339435,"task_rate":0.10968304403055473},{"stage":"冲刺","year":2026,"population":"两季同阶段有计划的学员","aligned_dates":43,"common_users":1787,"common_pairs":1743,"learners":1787,"learner_subjects":3185,"plan_days":43280,"full_days":3389,"tasks":126477,"done":12097,"plan_rate":0.07830406654343808,"task_rate":0.09564584865232414},{"stage":"冲刺","year":2026,"population":"两季同阶段同一学员科目","aligned_dates":43,"common_users":1787,"common_pairs":1743,"learners":1306,"learner_subjects":1743,"plan_days":24716,"full_days":1937,"tasks":72253,"done":6889,"plan_rate":0.0783702864541188,"task_rate":0.09534552198524629},{"stage":"提升及冲刺","year":2025,"population":"全部","aligned_dates":53,"common_users":2172,"common_pairs":2230,"learners":4908,"learner_subjects":8615,"plan_days":139475,"full_days":16275,"tasks":410799,"done":52393,"plan_rate":0.11668757841907151,"task_rate":0.12753925885895534},{"stage":"提升及冲刺","year":2025,"population":"两季同阶段有计划的学员","aligned_dates":53,"common_users":2172,"common_pairs":2230,"learners":2172,"learner_subjects":4155,"plan_days":66093,"full_days":9102,"tasks":195669,"done":29313,"plan_rate":0.13771503790113931,"task_rate":0.14980911641598824},{"stage":"提升及冲刺","year":2025,"population":"两季同阶段同一学员科目","aligned_dates":53,"common_users":2172,"common_pairs":2230,"learners":1619,"learner_subjects":2230,"plan_days":36278,"full_days":4966,"tasks":107482,"done":16042,"plan_rate":0.13688736975577484,"task_rate":0.14925289815969187},{"stage":"提升及冲刺","year":2026,"population":"全部","aligned_dates":53,"common_users":2172,"common_pairs":2230,"learners":4764,"learner_subjects":8725,"plan_days":132617,"full_days":12435,"tasks":386183,"done":43685,"plan_rate":0.09376625922770082,"task_rate":0.11311994572521318},{"stage":"提升及冲刺","year":2026,"population":"两季同阶段有计划的学员","aligned_dates":53,"common_users":2172,"common_pairs":2230,"learners":2172,"learner_subjects":3989,"plan_days":61405,"full_days":5038,"tasks":178835,"done":17890,"plan_rate":0.08204543603941047,"task_rate":0.10003634635278329},{"stage":"提升及冲刺","year":2026,"population":"两季同阶段同一学员科目","aligned_dates":53,"common_users":2172,"common_pairs":2230,"learners":1619,"learner_subjects":2230,"plan_days":35829,"full_days":2910,"tasks":104452,"done":10337,"plan_rate":0.08121912417315583,"task_rate":0.09896411748937312}],"paired_changes":[{"stage":"基础","metric":"plan_rate","pairs":3200,"mean_2025":0.1228171923569052,"mean_2026":0.07177000110685279,"mean_change":-0.0510471912500524,"declined_pairs":1158,"unchanged_pairs":1519,"improved_pairs":523,"median_2025_plan_days":14.0,"median_2026_plan_days":23.0},{"stage":"基础","metric":"task_rate","pairs":3200,"mean_2025":0.1324161981916636,"mean_2026":0.07862100525231615,"mean_change":-0.05379519293934746,"declined_pairs":1269,"unchanged_pairs":1337,"improved_pairs":594,"median_2025_plan_days":14.0,"median_2026_plan_days":23.0},{"stage":"提升","metric":"plan_rate","pairs":1738,"mean_2025":0.17208454344530297,"mean_2026":0.10210650811916634,"mean_change":-0.06997803532613658,"declined_pairs":431,"unchanged_pairs":1106,"improved_pairs":201,"median_2025_plan_days":5.0,"median_2026_plan_days":4.0},{"stage":"提升","metric":"task_rate","pairs":1738,"mean_2025":0.18627388359839456,"mean_2026":0.11997150316248519,"mean_change":-0.06630238043590933,"declined_pairs":493,"unchanged_pairs":995,"improved_pairs":250,"median_2025_plan_days":5.0,"median_2026_plan_days":4.0},{"stage":"冲刺","metric":"plan_rate","pairs":1743,"mean_2025":0.15135754485811256,"mean_2026":0.07670841227790944,"mean_change":-0.07464913258020314,"declined_pairs":522,"unchanged_pairs":985,"improved_pairs":236,"median_2025_plan_days":12.0,"median_2026_plan_days":12.0},{"stage":"冲刺","metric":"task_rate","pairs":1743,"mean_2025":0.1625362120469406,"mean_2026":0.09219337028194699,"mean_change":-0.07034284176499363,"declined_pairs":560,"unchanged_pairs":904,"improved_pairs":279,"median_2025_plan_days":12.0,"median_2026_plan_days":12.0},{"stage":"提升及冲刺","metric":"plan_rate","pairs":2230,"mean_2025":0.15104599150883433,"mean_2026":0.07675842906033109,"mean_change":-0.07428756244850322,"declined_pairs":741,"unchanged_pairs":1158,"improved_pairs":331,"median_2025_plan_days":14.0,"median_2026_plan_days":14.0},{"stage":"提升及冲刺","metric":"task_rate","pairs":2230,"mean_2025":0.16252371640492064,"mean_2026":0.09222539360644577,"mean_change":-0.07029832279847487,"declined_pairs":807,"unchanged_pairs":1026,"improved_pairs":397,"median_2025_plan_days":14.0,"median_2026_plan_days":14.0}],"scores":[{"stage":"基础","year":2026,"result":"未通过","score_source_total":6216,"all_plan_learners":5465,"all_plan_pairs":10809,"learners":1961,"learner_subjects":3146,"plan_days":73389,"full_days":7949,"tasks":211758,"done":24822,"plan_rate":0.10831323495346715,"task_rate":0.11721871192587766},{"stage":"基础","year":2026,"result":"通过","score_source_total":6216,"all_plan_learners":5465,"all_plan_pairs":10809,"learners":1235,"learner_subjects":1697,"plan_days":41628,"full_days":6136,"tasks":119904,"done":19040,"plan_rate":0.14740078793120015,"task_rate":0.15879370162796905},{"stage":"基础","year":2026,"result":"成绩未知","score_source_total":6216,"all_plan_learners":5465,"all_plan_pairs":10809,"learners":3650,"learner_subjects":5966,"plan_days":138058,"full_days":5241,"tasks":387607,"done":16584,"plan_rate":0.03796230569760536,"task_rate":0.04278560500713351},{"stage":"提升","year":2026,"result":"未通过","score_source_total":6216,"all_plan_learners":4205,"all_plan_pairs":7382,"learners":1629,"learner_subjects":2545,"plan_days":10836,"full_days":1354,"tasks":31708,"done":4771,"plan_rate":0.12495385751199704,"task_rate":0.15046675917749464},{"stage":"提升","year":2026,"result":"通过","score_source_total":6216,"all_plan_learners":4205,"all_plan_pairs":7382,"learners":1024,"learner_subjects":1408,"plan_days":6176,"full_days":1212,"tasks":18245,"done":4194,"plan_rate":0.19624352331606218,"task_rate":0.22987119758838037},{"stage":"提升","year":2026,"result":"成绩未知","score_source_total":6216,"all_plan_learners":4205,"all_plan_pairs":7382,"learners":2388,"learner_subjects":3429,"plan_days":15085,"full_days":702,"tasks":42593,"done":2513,"plan_rate":0.046536294332118,"task_rate":0.05900030521447186},{"stage":"冲刺","year":2026,"result":"未通过","score_source_total":6216,"all_plan_learners":4160,"all_plan_pairs":7396,"learners":1740,"learner_subjects":2768,"plan_days":37323,"full_days":3659,"tasks":110497,"done":12978,"plan_rate":0.09803606355330494,"task_rate":0.11745115251997791},{"stage":"冲刺","year":2026,"result":"通过","score_source_total":6216,"all_plan_learners":4160,"all_plan_pairs":7396,"learners":1173,"learner_subjects":1619,"plan_days":23966,"full_days":3906,"tasks":71230,"done":13657,"plan_rate":0.16298088959359092,"task_rate":0.1917310122139548},{"stage":"冲刺","year":2026,"result":"成绩未知","score_source_total":6216,"all_plan_learners":4160,"all_plan_pairs":7396,"learners":2136,"learner_subjects":3009,"plan_days":39231,"full_days":1602,"tasks":111910,"done":5572,"plan_rate":0.04083505391144758,"task_rate":0.04979000982932714},{"stage":"提升及冲刺","year":2026,"result":"未通过","score_source_total":6216,"all_plan_learners":4764,"all_plan_pairs":8725,"learners":1915,"learner_subjects":3068,"plan_days":48159,"full_days":5013,"tasks":142205,"done":17749,"plan_rate":0.10409269295458792,"task_rate":0.12481277029640309},{"stage":"提升及冲刺","year":2026,"result":"通过","score_source_total":6216,"all_plan_learners":4764,"all_plan_pairs":8725,"learners":1252,"learner_subjects":1735,"plan_days":30142,"full_days":5118,"tasks":89475,"done":17851,"plan_rate":0.1697962975250481,"task_rate":0.1995082425258452},{"stage":"提升及冲刺","year":2026,"result":"成绩未知","score_source_total":6216,"all_plan_learners":4764,"all_plan_pairs":8725,"learners":2674,"learner_subjects":3922,"plan_days":54316,"full_days":2304,"tasks":154503,"done":8085,"plan_rate":0.04241844023860373,"task_rate":0.05232908098871866}]},"headers":["生成计划人次","计划完成人次","计划完成率","生成任务数","任务完成数","任务完成率","生成计划去重人数","至少完成一天计划的去重人数","至少完成一天计划的去重人数占比","整月全部计划完成人数","整月全部计划人数完成率","切片任务数量","切片任务完成数","切片任务完成率","资料任务数量","资料任务完成数","资料任务完成率","试题任务数量","试题任务完成数","试题任务完成率"],"months":{"注会":[{"month":"2025-01","values":null,"first":null,"last":null},{"month":"2025-02","values":null,"first":null,"last":null},{"month":"2025-03","values":[20593,2024,0.0982858252804351,51859,5588,0.10775371680903989,2591,878,0.33886530297182554,117,0.04515631030490158,5367,646,0.1203651947084032,3503,479,0.13673993719668856,42989,4463,0.10381725557700808],"first":"2025-03-18","last":"2025-03-31"},{"month":"2025-04","values":[48356,4612,0.09537596161799984,123188,12899,0.10470987433840959,4532,1615,0.3563548102383054,108,0.02383053839364519,6473,861,0.1330140583964159,646,126,0.19504643962848298,116069,11912,0.1026286088447389],"first":"2025-04-01","last":"2025-04-30"},{"month":"2025-05","values":[55607,5366,0.09649864225726977,157905,17201,0.1089325860485735,5067,1481,0.2922834024077363,35,0.0069074402999802645,39484,3480,0.08813696687265728,4536,585,0.12896825396825398,113885,13136,0.11534442639504763],"first":"2025-05-01","last":"2025-05-30"},{"month":"2025-06","values":[65265,7726,0.11837891672412472,190307,24869,0.13067832502220098,5244,1595,0.3041571319603356,62,0.011823035850495805,29042,2954,0.10171475793678121,5609,832,0.14833303619183455,155656,21083,0.13544611193914785],"first":"2025-06-03","last":"2025-06-30"},{"month":"2025-07","values":[92127,11556,0.1254355400696864,271394,37135,0.13683058579040067,4716,1524,0.3231552162849873,38,0.008057675996607293,6420,702,0.10934579439252337,18322,2587,0.1411963759414911,246652,33846,0.13722167263999482],"first":"2025-07-01","last":"2025-07-31"},{"month":"2025-08","values":[45532,4362,0.09580075551260651,133949,14104,0.10529380585148079,3528,770,0.21825396825396826,49,0.013888888888888888,4580,358,0.07816593886462882,462,91,0.19696969696969696,128907,13655,0.10592908065504589],"first":"2025-08-01","last":"2025-08-31"},{"month":"2025-09","values":[17097,1269,0.07422354799087559,48382,4025,0.08319209623413666,1031,266,0.2580019398642095,7,0.006789524733268671,5945,495,0.0832632464255677,233,28,0.12017167381974249,42204,3502,0.08297791678513886],"first":"2025-09-01","last":"2025-09-30"},{"month":"2025-10","values":[19024,918,0.048254835996635825,53181,2819,0.053007653109193135,1060,197,0.18584905660377357,9,0.008490566037735849,3879,225,0.058004640371229696,167,15,0.08982035928143713,49135,2579,0.052488043146433294],"first":"2025-10-01","last":"2025-10-31"},{"month":"2025-11","values":[29667,2225,0.07499915731283918,82538,6523,0.0790302648477065,2666,742,0.27831957989497375,110,0.04126031507876969,3027,119,0.03931285100759828,2,0,0.0,79509,6404,0.08054434089222604],"first":"2025-11-01","last":"2025-11-30"},{"month":"2025-12","values":[83708,8275,0.09885554546757777,235378,24624,0.10461470485771822,3721,1286,0.34560601988712714,36,0.009674818597151304,3983,325,0.0815967863419533,45,11,0.24444444444444444,231350,24288,0.10498379079317052],"first":"2025-12-01","last":"2025-12-31"},{"month":"2026-01","values":[72074,5946,0.08249854316397036,202257,17953,0.08876330609076571,3748,972,0.25933831376734257,36,0.0096051227321238,4101,242,0.05900999756157035,73,6,0.0821917808219178,198083,17705,0.08938172382284194],"first":"2026-01-04","last":"2026-01-31"},{"month":"2026-02","values":[64713,3865,0.05972524840449369,176858,11372,0.06430017302016307,3726,769,0.2063875469672571,32,0.008588298443370907,2823,121,0.042862203329791,68,2,0.029411764705882353,173967,11249,0.06466168871107739],"first":"2026-02-01","last":"2026-02-28"},{"month":"2026-03","values":[94796,7740,0.08164901472635976,265603,23222,0.08743124136399062,4410,1245,0.282312925170068,33,0.007482993197278911,3388,213,0.0628689492325856,173,6,0.03468208092485549,262042,23003,0.08778363773746194],"first":"2026-03-01","last":"2026-03-31"},{"month":"2026-04","values":[116080,8870,0.07641281874569263,326757,26068,0.07977793895769639,4763,1253,0.26306949401637625,41,0.008608020155364266,775,135,0.17419354838709677,1,0,0.0,325981,25933,0.07955371632088987],"first":"2026-04-01","last":"2026-04-30"},{"month":"2026-05","values":[122136,8022,0.0656808803301238,346364,24824,0.07167026596297536,4855,1180,0.243048403707518,9,0.0018537590113285273,7580,714,0.09419525065963061,21447,2325,0.10840677017764723,317337,21785,0.0686494168659816],"first":"2026-05-01","last":"2026-05-31"},{"month":"2026-06","values":[101592,8993,0.08852074966532798,297473,32568,0.10948220510769044,4939,1350,0.2733346831342377,38,0.0076938651548896534,53020,5374,0.1013579781214636,37586,4293,0.11421805991592614,206867,22901,0.11070397888498407],"first":"2026-06-01","last":"2026-06-30"},{"month":"2026-07","values":[86982,8512,0.09785932721712538,253004,30248,0.11955542204866326,4417,1233,0.2791487434910573,58,0.013131084446456871,15866,1859,0.11716878860456321,30295,3968,0.13097870935797987,206843,24421,0.11806539259244934],"first":"2026-07-01","last":"2026-07-31"},{"month":"2026-08","values":[52619,4321,0.08211862635169806,154055,15140,0.09827658952971341,3381,695,0.20556048506359065,31,0.00916888494528246,10374,978,0.09427414690572586,17967,1730,0.09628763844826627,125714,12432,0.09889113384348601],"first":"2026-08-01","last":"2026-08-28"},{"month":"2026-09","values":[8045,883,0.10975761342448725,21982,2763,0.12569374943135292,789,201,0.25475285171102663,13,0.016476552598225603,5907,742,0.12561367868630438,2429,336,0.138328530259366,13646,1685,0.12347940788509454],"first":"2026-09-15","last":"2026-09-30"},{"month":"2026-10","values":[24665,2225,0.09020879789174945,70888,7643,0.10781796636948425,1287,362,0.2812742812742813,25,0.019425019425019424,18389,1821,0.09902659198433847,7804,898,0.1150691952844695,44695,4924,0.1101689226982884],"first":"2026-10-01","last":"2026-10-31"},{"month":"2026-11","values":[39957,4338,0.10856670921240333,114864,14378,0.12517411895807215,2525,884,0.3500990099009901,126,0.049900990099009904,28862,3134,0.10858568359781028,12850,1592,0.12389105058365758,73152,9652,0.13194444444444445],"first":"2026-11-01","last":"2026-11-30"},{"month":"2026-12","values":[19842,2303,0.11606692873702248,55725,7123,0.1278241363840287,2760,609,0.22065217391304348,57,0.020652173913043477,4697,620,0.13199914839259103,2219,379,0.170797656602073,48809,6124,0.12546866356614558],"first":"2026-12-01","last":"2026-12-09"}],"中级":[{"month":"2025-01","values":null,"first":null,"last":null},{"month":"2025-02","values":null,"first":null,"last":null},{"month":"2025-03","values":null,"first":null,"last":null},{"month":"2025-04","values":null,"first":null,"last":null},{"month":"2025-05","values":null,"first":null,"last":null},{"month":"2025-06","values":null,"first":null,"last":null},{"month":"2025-07","values":null,"first":null,"last":null},{"month":"2025-08","values":null,"first":null,"last":null},{"month":"2025-09","values":null,"first":null,"last":null},{"month":"2025-10","values":null,"first":null,"last":null},{"month":"2025-11","values":null,"first":null,"last":null},{"month":"2025-12","values":null,"first":null,"last":null},{"month":"2026-01","values":null,"first":null,"last":null},{"month":"2026-02","values":null,"first":null,"last":null},{"month":"2026-03","values":null,"first":null,"last":null},{"month":"2026-04","values":null,"first":null,"last":null},{"month":"2026-05","values":[3853,277,0.07189203218271477,10510,1001,0.09524262607040913,1461,217,0.14852840520191649,30,0.02053388090349076,1348,152,0.11275964391691394,0,0,null,9162,849,0.09266535690897185],"first":"2026-05-23","last":"2026-05-25"},{"month":"2026-06","values":[35947,4199,0.11681086043341586,105725,15254,0.14427997162449752,2503,912,0.36436276468238116,32,0.01278465840990811,11429,1477,0.12923265377548343,9153,1552,0.16956189227575658,85143,12225,0.14358197385574856],"first":"2026-06-01","last":"2026-06-30"},{"month":"2026-07","values":[50811,5698,0.11214107181515813,146379,19878,0.135798167769967,2637,857,0.32499051952976865,26,0.009859689040576413,14865,1831,0.12317524386141944,11045,1630,0.14757808963331825,120469,16417,0.1362757223850119],"first":"2026-07-01","last":"2026-07-31"},{"month":"2026-08","values":[33983,3079,0.09060412559220787,96745,11238,0.11616104191431081,2046,586,0.28641251221896386,16,0.007820136852394917,3803,438,0.11517223244806732,4105,540,0.1315468940316687,88837,10260,0.11549241869941579],"first":"2026-08-01","last":"2026-08-31"},{"month":"2026-09","values":[3965,429,0.10819672131147541,11281,1393,0.12348196081907632,898,145,0.16146993318485522,22,0.024498886414253896,1080,154,0.1425925925925926,735,111,0.1510204081632653,9466,1128,0.1191633213606592],"first":"2026-09-01","last":"2026-09-30"},{"month":"2026-10","values":[7094,930,0.13109670143783478,20457,3123,0.15266168059832821,398,149,0.3743718592964824,9,0.022613065326633167,2462,311,0.12632006498781478,1351,182,0.13471502590673576,16644,2630,0.15801490026435952],"first":"2026-10-01","last":"2026-10-31"},{"month":"2026-11","values":[23936,4601,0.19222092245989306,69030,15084,0.21851368970013038,1334,593,0.444527736131934,43,0.03223388305847077,7610,1502,0.19737187910643889,4400,921,0.20931818181818182,57020,12661,0.2220448965275342],"first":"2026-11-01","last":"2026-11-30"},{"month":"2026-12","values":[10360,1156,0.11158301158301158,29680,3686,0.12419137466307277,1395,296,0.2121863799283154,17,0.012186379928315413,1027,136,0.13242453748782862,664,100,0.15060240963855423,27989,3450,0.12326271035049484],"first":"2026-12-01","last":"2026-12-09"}]},"coverage":{"注会":{"first":"2025-03-18","last":"2026-12-09"},"中级":{"first":"2026-05-23","last":"2026-12-09"}},"stages":[{"label":"基础","days":67,"plan":[0.1001582732933678,0.07636471401758373],"task":[0.1114244974067284,0.08403809979298427],"partial":[0.14653197250572797,0.16959566880075624]},{"label":"提升及冲刺","days":53,"plan":[0.11668757841907151,0.09376625922770082],"task":[0.12753925885895534,0.11311994572521318],"partial":[0.13315579227696406,0.26831421006178285]}],"planMix":[{"stage":"基础","category":"全部为试题","planDays":[113859,209172],"share":[0.6957852860835609,0.8265217820804109],"planRate":[0.10283772033831318,0.07579886409270839],"taskRate":[0.11229006725775975,0.08040387598870775],"anyRate":[0.11461544541933444,0.08558028799265677],"partialIfAny":[0.10275862068965518,0.114295290765879]},{"stage":"基础","category":"含切片或资料","planDays":[49782,43903],"share":[0.30421471391643906,0.17347821791958906],"planRate":[0.0940299706721305,0.07906065644716762],"taskRate":[0.10960511606268704,0.10059157888233296],"anyRate":[0.12361897874733839,0.12236065872491629],"partialIfAny":[0.23935651608709782,0.35387192851824273]},{"stage":"提升及冲刺","category":"全部为试题","planDays":[114649,80398],"share":[0.8220039433590249,0.6062420353348364],"planRate":[0.11695697302200629,0.09370879872633647],"taskRate":[0.12624764999970348,0.10958094679456214],"anyRate":[0.13188950623206483,0.12099803477698451],"partialIfAny":[0.11322002513061305,0.2255345394736842]},{"stage":"提升及冲刺","category":"含切片或资料","planDays":[24826,52219],"share":[0.1779960566409751,0.3937579646651636],"planRate":[0.11544348666720373,0.09385472720657231],"taskRate":[0.13346020526065383,0.11843682570127068],"anyRate":[0.14718440344799807,0.13916390585802102],"partialIfAny":[0.21565407772304324,0.32558139534883723]}],"total":{"plan":[0.10776402433391837,0.08234809122304844],"task":[0.11914424184753455,0.09419766756041872]},"denominatorEvidence":{"foundationPlanDays":[163641,253075],"foundationFullDays":[16390,19326],"samePairs":3200,"samePlanDays":[50370,80771],"sameFullDays":[5116,5101],"advancedPlanDays":[139475,132617],"stageShare":[0.5398626268491271,0.6561582817377597],"fixed2025MixRate2026":0.08437181531933316,"withinStageEffect":-0.023392209014585205,"stageMixEffect":-0.002023724096284721},"timelineEvidence":{"weekendShare":[0.08390022675736962,0.25819964436115],"weekdayRate":[0.11478990939567797,0.08966290197430812],"foundationRate":[0.1114244974067284,0.0840380997929842],"adjustedFoundationRate":0.08783516057812583,"repeatShare25":[0.508843537414966,0.6532608695652173],"repeatShare26":[0.5876944837340877,0.1330798479087452],"repeatCompletion26":[0.1089108910891089,0.11787072243346],"threeQuestionShare26":[0.35429141716566864,0.36673553719008267],"visibilitySamePlanRate":[0.0805527148191309,0.0805710008554319],"sprintPartialBefore":[0.12162990196078431,0.26853396901072707],"sprintPartialAfter":[0.15494835054981673,0.2669979079497908]},"evidence":{"foundationTasks":[446733,719269],"foundationDone":[49777,60446],"foundationDaysPerUser":[28.355744238433548,46.30832570905764],"activePartial":[0.1285299954205465,0.25656104625647325],"activeAnyCounts":[13102,11393],"activePartialCounts":[1684,2923],"pureMixShare":[0.8202413326794763,0.5959716302983297],"purePartial":[0.11396297038967984,0.23176748176748177],"onlyOne":[0.06164936252622519,0.12153388750682605],"onlyTwo":[0.07240841357792242,0.1523572598750076]}}</script>
+<script>
+  'use strict';
+  const data = JSON.parse(document.getElementById('report-data').textContent);
+  const byId = id => document.getElementById(id);
+  const cutoffMonth = data.cutoff.slice(0, 7);
+  const cutoffDay = Number(data.cutoff.slice(8, 10));
+  const currentMonthIndex = Number(data.cutoff.slice(5, 7)) - 1;
+  byId('current-month-legend').textContent = cutoffMonth + ' 截至 ' + cutoffDay + ' 日';
+  const percentage = (value, digits = 2) => value === null ? '—' : (value * 100).toFixed(digits) + '%';
+  const number = new Intl.NumberFormat('zh-CN');
+  const rateIndices = data.headers.flatMap((name, index) => /率|占比/.test(name) ? [index] : []);
+  const rateSet = new Set(rateIndices);
+  const indices = data.headers.map((_, index) => index);
+  const groups = { all: indices, completion: indices.slice(0, 6), learners: indices.slice(6, 11), resources: indices.slice(11) };
+  const monthlyTable = byId('monthly-table');
+  const metricGroup = byId('metric-group');
+  let exam = '注会';
+  let year = 'all';
+  const buttons = document.querySelectorAll('[data-exam], [data-year]');
+
+  function renderMonthly() {
+    const columns = groups[metricGroup.value];
+    const records = data.months[exam].filter(row => year === 'all' || row.month.startsWith(year)).reverse();
+    const header = columns.map(i => '<th scope="col"' + (data.headers[i].length > 10 ? ' class="wide"' : '') + '>' + data.headers[i] + '</th>').join('');
+    const rows = records.map(row => {
+      const note = row.month === cutoffMonth ? '截至 ' + cutoffDay + ' 日'
+        : row.month > cutoffMonth ? '查询未覆盖'
+        : row.values === null ? '无计划记录'
+        : row.first === data.coverage[exam].first ? '首条 ' + row.first.slice(5) : '';
+      const dateCell = '<th scope="row">' + row.month + (note ? '<span class="month-note">' + note + '</span>' : '') + '</th>';
+      const cells = columns.map(i => {
+        const value = row.values === null ? null : row.values[i];
+        if (value === null) return '<td class="missing">—</td>';
+        if (rateSet.has(i)) return '<td class="number-rate">' + percentage(value) + '</td>';
+        return '<td>' + number.format(value) + '</td>';
+      }).join('');
+      return '<tr>' + dateCell + cells + '</tr>';
+    }).join('');
+    monthlyTable.innerHTML = '<caption class="sr-only">' + exam + '月度指标</caption><thead><tr><th scope="col">月份</th>' + header + '</tr></thead><tbody>' + rows + '</tbody>';
+    const covered = records.filter(row => row.values !== null).length;
+    byId('table-status').textContent = exam + '　' + records.length + ' 个月份中有 ' + covered + ' 个月有记录。首条记录为 ' + data.coverage[exam].first + '。';
+    monthlyTable.parentElement.scrollTo(0, 0);
+  }
+
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      if (button.dataset.exam) exam = button.dataset.exam;
+      if (button.dataset.year) year = button.dataset.year;
+      for (const option of buttons) {
+        option.setAttribute('aria-pressed', String(option.dataset.exam === exam || option.dataset.year === year));
+      }
+      renderMonthly();
+    });
+  }
+  metricGroup.addEventListener('change', renderMonthly);
+  renderMonthly();
+
+  function renderPrintMonthly() {
+    const labels = { completion: '计划与任务', learners: '学员覆盖', resources: '资源类型' };
+    const sections = [];
+    for (const name of ['注会', '中级']) {
+      for (const key of ['completion', 'learners', 'resources']) {
+        const columns = groups[key];
+        const header = columns.map(i => '<th scope="col">' + data.headers[i] + '</th>').join('');
+        const rows = data.months[name].map(row => {
+          const cells = columns.map(i => {
+            const value = row.values === null ? null : row.values[i];
+            if (value === null) return '<td>—</td>';
+            return '<td>' + (rateSet.has(i) ? percentage(value) : number.format(value)) + '</td>';
+          }).join('');
+          const note = row.month === cutoffMonth ? '（截至 ' + cutoffDay + ' 日）' : '';
+          return '<tr><th scope="row">' + row.month + note + '</th>' + cells + '</tr>';
+        }).join('');
+        sections.push('<section class="print-block"><h3>' + name + ' · ' + labels[key] + '</h3>' +
+          '<table><thead><tr><th scope="col">月份</th>' + header + '</tr></thead><tbody>' + rows + '</tbody></table></section>');
+      }
+    }
+    byId('pdf-monthly').innerHTML = sections.join('');
+  }
+  renderPrintMonthly();
+
+  const canvas = byId('trend');
+  const context = canvas.getContext('2d');
+  const chartMetric = byId('chart-metric');
+  for (const index of rateIndices) chartMetric.add(new Option(data.headers[index], index));
+  const palette = [{ color: '#535f86', dash: [7, 4] }, { color: '#056c59', dash: [] }];
+  let month = currentMonthIndex;
+  let chartSize = { left: 0, plotWidth: 1 };
+  let series = [];
+
+  function showMonth(m) {
+    const header = '<span class="readout-month">' + (m + 1) + ' 月</span>';
+    const items = series.map((points, index) => {
+      const point = points[m];
+      const note = index === 1 && m === currentMonthIndex ? '（截至 ' + cutoffDay + ' 日）' : '';
+      return '<span>' + (2025 + index) + ' 年 <strong>' + percentage(point) + '</strong>' + note + '</span>';
+    });
+    const readout = header + items.join('');
+    if (byId('chart-readout').innerHTML !== readout) byId('chart-readout').innerHTML = readout;
+  }
+
+  function drawChart() {
+    const metric = Number(chartMetric.value);
+    series = [data.months.注会.slice(0, 12), data.months.注会.slice(12)]
+      .map(rows => rows.map(row => row.values === null ? null : row.values[metric]));
+    canvas.setAttribute('aria-label', '注会同月' + data.headers[metric] + '折线图');
+    showMonth(month);
+    if (!context) return;
+    const width = canvas.clientWidth;
+    const height = canvas.clientHeight;
+    if (width < 20 || height < 20) return;
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    context.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const left = width < 430 ? 39 : 49;
+    const right = 14;
+    const top = 14;
+    const bottom = height - 31;
+    chartSize = { left, plotWidth: width - left - right };
+    const max = Math.max(...series.flat().filter(value => value !== null), .035);
+    const step = [.01, .02, .025, .05, .1, .2, .25].find(value => value >= max / 5) || .25;
+    const ticks = Math.ceil(max * 1.075 / step);
+    const x = index => left + index * chartSize.plotWidth / 11;
+    const y = rate => bottom - rate / (ticks * step) * (bottom - top);
+
+    context.font = '12px "Segoe UI", "Microsoft YaHei", sans-serif';
+    context.textBaseline = 'middle';
+    context.textAlign = 'right';
+    context.lineWidth = 1;
+    for (let tick = 0; tick <= ticks; tick++) {
+      const value = step * tick;
+      context.beginPath();
+      context.moveTo(left, y(value));
+      context.lineTo(width - right, y(value));
+      context.strokeStyle = tick === 0 ? '#b4c8bc' : '#e1ebe4';
+      context.stroke();
+      context.fillStyle = '#4f6262';
+      context.fillText(percentage(value, step === .025 ? 1 : 0), left - 9, y(value));
+    }
+    context.textAlign = 'center';
+    const compactLabels = width < 430;
+    for (let index = 0; index < 12; index++) {
+      if (!compactLabels || index === 11 || (index % 2 === 0 && index < 10)) {
+        context.fillStyle = index === month ? '#073c35' : '#4f6262';
+        context.fillText((index + 1) + '月', x(index), bottom + 17);
+      }
+    }
+    context.strokeStyle = '#95b4a5';
+    context.setLineDash([3, 3]);
+    context.beginPath();
+    context.moveTo(x(month), top);
+    context.lineTo(x(month), bottom);
+    context.stroke();
+    for (const [index, points] of series.entries()) {
+      const style = palette[index];
+      context.strokeStyle = style.color;
+      context.lineWidth = 2.5;
+      context.lineJoin = 'round';
+      context.setLineDash(style.dash);
+      context.beginPath();
+      let lastValue = null;
+      for (const [m, value] of points.entries()) {
+        if (value !== null) {
+          if (lastValue === null) context.moveTo(x(m), y(value));
+          else context.lineTo(x(m), y(value));
+        }
+        lastValue = value;
+      }
+      context.stroke();
+      context.setLineDash([]);
+      for (const [m, value] of points.entries()) {
+        if (value === null) continue;
+        context.beginPath();
+        context.arc(x(m), y(value), m === month ? 5.1 : 3.3, 0, 2 * Math.PI);
+        context.fillStyle = index === 1 && m === currentMonthIndex ? '#fff' : style.color;
+        context.fill();
+        context.lineWidth = 1.5;
+        context.stroke();
+      }
+    }
+  }
+
+  function selectMonth(value) {
+    const next = Math.max(0, Math.min(11, value));
+    if (next === month) return;
+    month = next;
+    drawChart();
+  }
+  function pointMonth(event) {
+    const x = event.clientX - canvas.getBoundingClientRect().left;
+    selectMonth(Math.round((x - chartSize.left) / chartSize.plotWidth * 11));
+  }
+  canvas.addEventListener('pointermove', event => { if (event.pointerType !== 'touch') pointMonth(event); });
+  canvas.addEventListener('pointerdown', pointMonth);
+  canvas.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+    event.preventDefault();
+    selectMonth(month + (event.key === 'ArrowRight' ? 1 : -1));
+  });
+  chartMetric.addEventListener('change', drawChart);
+  new ResizeObserver(drawChart).observe(canvas);
+  drawChart();
+
+  const arrow = (values, formatter = percentage) => formatter(values[0]) + ' → ' + formatter(values[1]);
+  const diff = values => (100 * (values[1] - values[0])).toFixed(2).replace('-', '−');
+  const pp = values => (diff(values).startsWith('−') ? '' : '+') + diff(values) + ' 个百分点';
+  const coreStage = data.stages.find(stage => stage.label === '提升及冲刺');
+  const coreDenominator = data.denominatorEvidence;
+  byId('conclusion-list').innerHTML = [
+    ['01｜完成率确实下降', '注会可比计划日的计划完成率为 <strong>' + arrow(data.total.plan) + '</strong>，任务完成率为 <strong>' + arrow(data.total.task) + '</strong>。'],
+    ['02｜基础阶段计划量增长更快', '计划科目日 <strong>' + arrow(coreDenominator.foundationPlanDays, x => number.format(x)) + '</strong>，完整完成日 <strong>' + arrow(coreDenominator.foundationFullDays, x => number.format(x)) + '</strong>，分母增长拉低了该阶段的完成率。'],
+    ['03｜计划量无法解释全部下降', '提升及冲刺计划科目日 <strong>' + arrow(coreDenominator.advancedPlanDays, x => number.format(x)) + '</strong>，完成率仍下降。按阶段构成分解，总降幅中约 <strong>' + (Math.abs(coreDenominator.withinStageEffect) * 100).toFixed(2) + ' 个百分点</strong>对应阶段内完成率变化。'],
+    ['04｜部分完成比例上升', '提升及冲刺在至少完成一项的计划日中，部分完成比例为 <strong>' + arrow(coreStage.partial) + '</strong>。任务组合及同人群对照仍无法证明推荐内容不合适是原因。'],
+  ].map(([heading, body]) => '<li class="card conclusion-card"><h3>' + heading + '</h3><p>' + body + '</p></li>').join('');
+  byId('season-totals').innerHTML = [
+    ['计划完成率', data.total.plan],
+    ['任务完成率', data.total.task],
+  ].map(([label, pair]) => '<div class="card headline-stat"><span>可比计划日合计 · ' + label + '</span><strong class="headline-value">' + arrow(pair) + '</strong><small>25 考季至 26 考季　' + pp(pair) + '</small></div>').join('');
+
+  const stageRows = data.stages.map(stage =>
+    '<tr><th scope="row">' + stage.label + '<span class="month-note">对齐 ' + stage.days + ' 天</span></th><td>' +
+    [arrow(stage.plan), arrow(stage.task), arrow(stage.partial)].join('</td><td>') +
+    '</td><td class="change-up">' + pp(stage.partial) + '</td></tr>'
+  ).join('');
+  byId('stage-table').innerHTML = '<caption class="sr-only">25 考季与 26 考季的阶段对比</caption><thead><tr><th scope="col">阶段</th><th scope="col">计划完成率</th><th scope="col">任务完成率</th><th scope="col">部分完成比例</th><th scope="col">部分完成比例变化</th></tr></thead><tbody>' + stageRows + '</tbody>';
+  const d = data.denominatorEvidence;
+  byId('denominator-insight').innerHTML = '<strong>基础组的分母增长快于完整完成日。</strong>计划科目日 ' +
+    arrow(d.foundationPlanDays, x => number.format(x)) + '，完整完成日 ' +
+    arrow(d.foundationFullDays, x => number.format(x)) + '；在两季同科目均有计划的 ' +
+    number.format(d.samePairs) + ' 组学员科目中，计划科目日 ' +
+    arrow(d.samePlanDays, x => number.format(x)) + '，完整完成日 ' +
+    arrow(d.sameFullDays, x => number.format(x)) + '。这在算术上拉低了基础组完成率。<br>' +
+    '<strong>计划日增多不能解释全部下降。</strong>提升及冲刺组计划科目日 ' +
+    arrow(d.advancedPlanDays, x => number.format(x)) + '，完成率仍下降。基础组占全部可比计划日的比例 ' +
+    arrow(d.stageShare) + '；固定 25 考季的两组占比后，26 考季合计完成率为 ' +
+    percentage(d.fixed2025MixRate2026) + '，实际为 ' + percentage(data.total.plan[1]) +
+    '。按此分解，阶段构成变化对应下降 ' +
+    (Math.abs(d.stageMixEffect) * 100).toFixed(2) + ' 个百分点，组内完成率变化对应下降 ' +
+    (Math.abs(d.withinStageEffect) * 100).toFixed(2) +
+    ' 个百分点。分解说明比例如何变化，尚不能证明具体业务规则或推荐内容是原因。';
+
+  const planMixRows = data.planMix.map(row =>
+    '<tr><th scope="row">' + row.stage + '</th><td>' + row.category + '</td><td>' +
+    arrow(row.share) + '</td><td>' + arrow(row.planRate) + '</td><td>' +
+    arrow(row.taskRate) + '</td><td>' +
+    arrow(row.partialIfAny) + '</td></tr>'
+  ).join('');
+  byId('mix-table').innerHTML = '<caption class="sr-only">注会两考季按推荐任务类型比较</caption><thead><tr><th scope="col">阶段</th><th scope="col">任务组合</th><th scope="col">计划人天占比<br>25 年 → 26 年</th><th scope="col">整日完成率<br>25 年 → 26 年</th><th scope="col">任务完成率<br>25 年 → 26 年</th><th scope="col">部分完成比例<br>25 年 → 26 年</th></tr></thead><tbody>' + planMixRows + '</tbody>';
+  const pureFoundation = data.planMix.find(row => row.stage === '基础' && row.category === '全部为试题');
+  const otherFoundation = data.planMix.find(row => row.stage === '基础' && row.category === '含切片或资料');
+  const pureAdvanced = data.planMix.find(row => row.stage === '提升及冲刺' && row.category === '全部为试题');
+  const otherAdvanced = data.planMix.find(row => row.stage === '提升及冲刺' && row.category === '含切片或资料');
+  byId('mix-insight').innerHTML = '<strong>基础阶段。</strong> 全部为试题的计划人天占比为 ' +
+    arrow(pureFoundation.share) + '，这一组整日完成率为 ' + arrow(pureFoundation.planRate) +
+    '；含切片或资料组的整日完成率为 ' + arrow(otherFoundation.planRate) +
+    '。<br><strong>提升及冲刺阶段。</strong> 含切片或资料的计划人天占比由 ' +
+    arrow(otherAdvanced.share) + '。这一组在至少完成一项后的部分完成比例为 ' +
+    arrow(otherAdvanced.partialIfAny) + '。全部为试题的计划也出现部分完成比例变化（' +
+    arrow(pureAdvanced.partialIfAny) + '）。任务组合变化与同一组合内的执行变化都与整体结果有关，现有分组无法证明推荐内容是否符合学员需要。';
+
+  const cohort = data.cohort;
+  const cohortPopulations = ['全部', '两季同阶段有计划的学员', '两季同阶段同一学员科目'];
+  const cohortRows = [];
+  for (const stage of ['基础', '提升及冲刺']) {
+    for (const population of cohortPopulations) {
+      const pair = [2025, 2026].map(year => cohort.cohort.find(row =>
+        row.stage === stage && row.year === year && row.population === population));
+      const count = population === cohortPopulations[2] ? 'learner_subjects' : 'learners';
+      cohortRows.push('<tr><th scope="row">' + stage + '</th><td>' + population + '</td><td>' +
+        arrow(pair.map(row => row[count]), value => number.format(value)) + '</td><td>' +
+        arrow(pair.map(row => row.plan_days), value => number.format(value)) + '</td><td>' +
+        arrow(pair.map(row => row.plan_rate)) + '</td><td>' +
+        arrow(pair.map(row => row.task_rate)) + '</td></tr>');
+    }
+  }
+  byId('cohort-table').innerHTML = '<caption class="sr-only">同一批注会学员的两季变化</caption><thead><tr>' +
+    '<th scope="col">阶段</th><th scope="col">人群</th><th scope="col">学员数或学员科目数<br>25 年 → 26 年</th>' +
+    '<th scope="col">计划科目日<br>25 年 → 26 年</th><th scope="col">计划完成率<br>25 年 → 26 年</th>' +
+    '<th scope="col">任务完成率<br>25 年 → 26 年</th></tr></thead><tbody>' + cohortRows.join('') + '</tbody>';
+  const advancedPair = cohort.cohort.filter(row => row.stage === '提升及冲刺' && row.population === cohortPopulations[2]);
+  const advancedMean = cohort.paired_changes.find(row => row.stage === '提升及冲刺' && row.metric === 'plan_rate');
+  byId('cohort-insight').innerHTML = '<strong>同一科目仍有下降。</strong> 提升及冲刺阶段 ' +
+    number.format(advancedPair[0].learner_subjects) + ' 组两季同一学员科目，按计划日加权的计划完成率为 ' +
+    arrow(advancedPair.map(row => row.plan_rate)) + '，任务完成率为 ' +
+    arrow(advancedPair.map(row => row.task_rate)) + '。每组学员科目等权后，计划完成率仍为 ' +
+    arrow([advancedMean.mean_2025, advancedMean.mean_2026]) + '。同人群对照缩小了人群更替的影响，但还包含任务量、内容和学习行为变化。';
+  const scoreRows = [];
+  for (const stage of ['基础', '提升及冲刺']) {
+    for (const result of ['通过', '未通过']) {
+      const row = cohort.scores.find(item => item.stage === stage && item.year === 2026 && item.result === result);
+      scoreRows.push('<tr><th scope="row">' + stage + '</th><td>' + result +
+        '</td><td>' + number.format(row.learner_subjects) + '</td><td>' + number.format(row.plan_days) +
+        '</td><td>' + percentage(row.plan_rate) + '</td><td>' + percentage(row.task_rate) + '</td></tr>');
+    }
+  }
+  byId('score-table').innerHTML = '<caption class="sr-only">注会 26 考季有效正式成绩分组的计划完成情况</caption><thead><tr>' +
+    '<th scope="col">阶段</th><th scope="col">成绩分组</th><th scope="col">学员科目数</th>' +
+    '<th scope="col">计划科目日</th><th scope="col">计划完成率</th><th scope="col">任务完成率</th></tr></thead><tbody>' +
+    scoreRows.join('') + '</tbody>';
+
+  function proof(lines) {
+    return '<div class="proof">' + lines.map(([key, value]) =>
+      '<div class="proof-line"><span>' + key + '</span><strong>' + value + '</strong></div>').join('') + '</div>';
+  }
+  const e = data.evidence;
+  const growth = pair => percentage(pair[1] / pair[0] - 1, 0);
+  byId('evidence').innerHTML = [
+    '<article class="card evidence-card"><h3>基础阶段计划排得更密</h3>' +
+      '<p>生成任务数增长 <strong>' + growth(e.foundationTasks) + '</strong>，完成任务数增长 <strong>' + growth(e.foundationDone) + '</strong>。任务分母增长更快，是任务完成率下降的算术表现；具体业务原因仍待核实。</p>' +
+      proof([
+        ['生成任务数', arrow(e.foundationTasks, x => number.format(x))],
+        ['完成任务数', arrow(e.foundationDone, x => number.format(x))],
+        ['人均计划科目日', arrow(e.foundationDaysPerUser, x => x.toFixed(1))],
+      ]) +
+      '<p class="hint">推动计划量增长的具体规则和人群变化仍待核实。</p></article>',
+    '<article class="card evidence-card"><h3>有学习行为时也更常只完成部分</h3>' +
+      '<p>冲刺日期窗口有听课或作答、且已完成至少一项的人天中，部分完成比例接近翻倍。该专项证据不包含提升日期。</p>' +
+      proof([['部分完成比例', arrow(e.activePartial)]]) +
+      '<p class="hint">25 考季 ' + number.format(e.activePartialCounts[0]) + ' / ' + number.format(e.activeAnyCounts[0]) +
+      ' 人天，26 考季 ' + number.format(e.activePartialCounts[1]) + ' / ' + number.format(e.activeAnyCounts[1]) +
+      ' 人天。听课或作答只说明当天有机会接触计划，实际曝光需靠事件日志确认。</p></article>',
+    '<article class="card evidence-card"><h3>同样安排三项，也更常只做一部分</h3>' +
+      '<p>在提升及冲刺阶段安排三项任务的人天中，三项均为试题的比例下降（<strong>' + arrow(e.pureMixShare, x => percentage(x, 1)) +
+      '</strong>）。这一类计划在完成至少一项后，部分完成比例也上升（<strong>' + arrow(e.purePartial, x => percentage(x, 1)) + '</strong>）。</p>' +
+      proof([['只完成 1 项', arrow(e.onlyOne)], ['只完成 2 项', arrow(e.onlyTwo)]]) +
+      '<p class="hint">上方两项比例以提升及冲刺阶段安排三项且完成至少一项的人天为分母。</p></article>',
+  ].join('');
+
+  const t = data.timelineEvidence;
+  const restored = t.adjustedFoundationRate - t.foundationRate[1];
+  const policyChecks = [
+    ['推荐频次与日历分布',
+      '基础阶段周末任务占比上升（<strong>' + arrow(t.weekendShare) +
+      '</strong>）。按 25 考季的工作日和周末占比重算，26 考季任务完成率由 <strong>' +
+      arrow([t.foundationRate[1], t.adjustedFoundationRate]) + '</strong>，回升 ' +
+      pp([0, restored]).replace('+', '') + '，仍低于 25 考季的 ' + percentage(t.foundationRate[0]) +
+      '。工作日任务完成率也下降（' + arrow(t.weekdayRate) + '）。'],
+    ['6 月 9 日限制已学知识点',
+      '在 6 月 3–8 日与 6 月 10–15 日的样本中，26 考季试题任务含 3 道题的比例为 <strong>' +
+      arrow(t.threeQuestionShare26) + '</strong>。这组样本暂未支持“限制已学范围后，三题任务明显减少”的解释。'],
+    ['6 月 10 日开放历史补做',
+      '在前后都收到计划的同一批学员科目中，26 考季基础阶段整日计划完成率为 <strong>' +
+      arrow(t.visibilitySamePlanRate) + '</strong>（5 月 29 日至 6 月 9 日，对比 6 月 11–22 日）。完成标记缺少可靠的实际完成时间，补做的贡献仍待区分。'],
+    ['6 月 16 日限制近期重复推荐',
+      '在 6 月 10–15 日与 6 月 17–22 日的样本中，26 考季七天内重复推荐占比下降（<strong>' +
+      arrow(t.repeatShare26) + '</strong>），25 考季同日期为 ' + arrow(t.repeatShare25) +
+      '。26 考季样本任务完成率略有上升（' + arrow(t.repeatCompletion26) + '）' +
+      '。变化首先体现在推荐内容去重，完成率的独立收益仍待验证。'],
+    ['8 月 6 日主观题调整',
+      '在冲刺日期窗口，该调整前（7 月 14 日至 8 月 5 日）已完成至少一项后只完成部分的比例，25 至 26 考季为 <strong>' +
+      arrow(t.sprintPartialBefore) + '</strong>。调整后两季同期为 ' + arrow(t.sprintPartialAfter) +
+      '（8 月 7–26 日，剔除缺记录的 8 月 25 日）。差距在调整前已出现，主观题策略的后续影响需核对实际推荐题型。'],
+  ];
+  byId('policy-checks').innerHTML = policyChecks.map(([title, detail]) =>
+    '<div class="policy-check"><dt>' + title + '</dt><dd>' + detail + '</dd></div>'
+  ).join('');
+</script>
+</body>
+</html>
